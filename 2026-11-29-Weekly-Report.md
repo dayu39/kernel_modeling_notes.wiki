@@ -4,19 +4,19 @@
 
 ##### GPU硬件架构
 
-![GPU 硬件架构](figures/gpu-hardware-architecture.png)
+![GPU 硬件架构](20261129/figures/gpu-hardware-architecture.png)
 
 一张 GPU 卡上有多个 SM（streaming multiprocessor），每个 SM 都拥有自己的计算资源、寄存器资源、共享内存和 Warp 调度器。
 
 ##### GPU存储层次结构
 
-![GPU 存储层次结构](figures/gpu-memory-hierarchy.png)
+![GPU 存储层次结构](20261129/figures/gpu-memory-hierarchy.png)
 
 性能优化即让数据尽可能在高速存储中完成多次复用，减少低速存储层次的数据搬运。
 
 ##### GPU 算子执行流程
 
-![GPU 算子执行流程](figures/gpu-operator-execution-flow.png)
+![GPU 算子执行流程](20261129/figures/gpu-operator-execution-flow.png)
 
 ##### 线程
 
@@ -194,7 +194,7 @@ Double Buffer 的实现思想是准备两块缓冲区，当计算单元正在使
 | Tsteady | 稳态下每轮迭代时间 |
 | Tepi    | 流水线排空成本     |
 
-![TileSight 流水线的启动、稳态和排空阶段](figures/tilesight-pipeline-envelope.png)
+![TileSight 流水线的启动、稳态和排空阶段](20261129/figures/tilesight-pipeline-envelope.png)
 
 Prologue 是启动阶段。最开始还没有数据可以计算，需要先进行数据搬运。
 
