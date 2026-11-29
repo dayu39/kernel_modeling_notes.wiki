@@ -196,7 +196,7 @@ $$
 ##### 2、Pipeline Envelope
 
 $$
-T = T_{\mathrm{pro}} + \max(N-d, 0)\,T_{\mathrm{steady}} + T_{\mathrm{epi}}
+T = T_{\mathrm{pro}} + \max(N-d, 0) \cdot T_{\mathrm{steady}} + T_{\mathrm{epi}}
 $$
 
 | 参数    | 含义               |
@@ -216,7 +216,7 @@ Steady State 是稳态阶段。计算第 $i$ 个 Tile 的同时，搬运后续 T
 Epilogue 是排空阶段。不再继续产生新的 Load，只完成剩余的计算、后处理和 Store。
 
 $$
-d = s \times p - 1 \tag{3}
+d = s \times p - 1 \qquad \text{(3)}
 $$
 
 - $s$：Software Pipeline Stages。（指由软件（编译器或程序员）显式构建的、将任务拆分成多个阶段，并让不同阶段在时间上重叠执行的技术）
@@ -225,13 +225,13 @@ $$
 ##### 3、稳态资源累加
 
 $$
-T_{\mathrm{steady}}(\sigma) = \max_r \sum_{o \in \sigma} u_r(o) \tag{4}
+T_{\mathrm{steady}}(\sigma) = \max_r \sum_{o \in \sigma} u_r(o) \qquad \text{(4)}
 $$
 
 ##### 4、DAG（有向无环图）拓扑顺序搜索
 
 $$
-T_{\mathrm{steady}} = \min_{\sigma \in \mathrm{Topo}(D)} T_{\mathrm{steady}}(\sigma) \tag{5}
+T_{\mathrm{steady}} = \min_{\sigma \in \mathrm{Topo}(D)} T_{\mathrm{steady}}(\sigma) \qquad \text{(5)}
 $$
 
 （未完待续，下一次从3.5节开始读）
