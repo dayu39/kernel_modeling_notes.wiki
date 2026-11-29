@@ -136,7 +136,7 @@ $$
 \mathrm{Wave} = \frac{\text{total blocks}}{\text{maximum blocks per GPU}}
 $$
 
-比如 `dim3 grid(64, 64)`，那么 Total Blocks 就是 4096。假设 GPU 有 100 个 SM，每个 SM 根据资源算出来能装 4 个 Block。那么每个 GPU 最多可同时容纳 $100 \times 4 = 400$ 个 Block，$\mathrm{Wave} = 4096 / 400 = 10.24$。这 0.24 个 Wave（96 个 Block）虽然只能填满四分之一的硬件，但它依然要花掉和第 11 波完整满载差不多的时间（如果它们执行时间一样的话）。这在性能优化里叫尾部效应（Tail Effect）或Wave Quantization（波次量化）。
+比如 `dim3 grid(64, 64)`，那么 Total Blocks 就是 4096。假设 GPU 有 100 个 SM，每个 SM 根据资源算出来能装 4 个 Block。那么每个 GPU 最多可同时容纳 $100 \times 4 = 400$ 个 Block，所以 $\mathrm{Wave} = 4096 / 400 = 10.24$。这 0.24 个 Wave（96 个 Block）虽然只能填满四分之一的硬件，但它依然要花掉和第 11 波完整满载差不多的时间（如果它们执行时间一样的话）。这在性能优化里叫尾部效应（Tail Effect）或Wave Quantization（波次量化）。
 
 3、Tile Quantization（分块量化）
 
