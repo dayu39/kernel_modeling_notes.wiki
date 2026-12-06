@@ -15,7 +15,7 @@ $$
 \mathbf{u}(o) = \bigl\langle &t_{\mathrm{TC}}, t_{\mathrm{CUDA}}, t_{\mathrm{SFU}}, t_{\mathrm{TMEM}},\\
                             &t_{\mathrm{SMEM}}, t_{\mathrm{L1.5}}, t_{\mathrm{L2}}, t_{\mathrm{DDR}}, t_{\mathrm{Net}} \bigr\rangle
 \end{aligned}
-\qquad \text{(1)}
+\quad \text{(1)}
 $$
 
 $o$ 表示一个 Tile Action（也是最小建模单元）。
@@ -47,7 +47,10 @@ tile之间不可忽视的：
 流水线建模
 
 $$
-T = T_{\mathrm{pro}} + \max(N-d, 0) \cdot T_{\mathrm{steady}} + T_{\mathrm{epi}} \qquad \text{(2)}
+\begin{aligned}
+T &= T_{\mathrm{pro}} + \max(N-d, 0) \cdot T_{\mathrm{steady}} \\
+  &\quad {}+ T_{\mathrm{epi}} \quad \text{(2)}
+\end{aligned}
 $$
 
 rologue 是启动阶段。最开始还没有数据可以计算，需要先进行数据搬运
@@ -62,11 +65,11 @@ Epilogue 是排空阶段。不再继续产生新的 Load，只完成剩余的计
 - $p$：每个 SM 同时驻留的 Tile Block 数量。
 
 $$
-T_{\mathrm{steady}}(\sigma) = \max_r \sum_{o \in \sigma} u_r(o) \qquad \text{(4)}
+T_{\mathrm{steady}}(\sigma) = \max_r \sum_{o \in \sigma} u_r(o) \quad \text{(4)}
 $$
 
 $$
-T_{\mathrm{steady}} = \min_{\sigma \in \mathrm{Topo}(D)} T_{\mathrm{steady}}(\sigma) \qquad \text{(5)}
+T_{\mathrm{steady}} = \min_{\sigma \in \mathrm{Topo}(D)} T_{\mathrm{steady}}(\sigma) \quad \text{(5)}
 $$
 
 其中：
